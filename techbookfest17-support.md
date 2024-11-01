@@ -5,7 +5,42 @@
 
 ## 書籍のソースコード
 
-TODO
+ソースコードは[nananapo/bluecore](https://github.com/nananapo/bluecore)で管理しています。  
+各章とコミットの対応は次のとおりです。
+
+| 章 | タグ名 | URL |
+|--|--|--|
+| 3.3    | book/04/eei-param        | https://github.com/nananapo/bluecore/tree/book/04/eei-param        |
+| 3.5    | book/04/memif            | https://github.com/nananapo/bluecore/tree/book/04/memif            |
+| 3.6.2  | book/04/create-core      | https://github.com/nananapo/bluecore/tree/book/04/create-core      |
+| 3.6.3  | book/04/verilator-tb     | https://github.com/nananapo/bluecore/tree/book/04/verilator-tb     |
+| 3.6.4  | book/04/if-fifo          | https://github.com/nananapo/bluecore/tree/book/04/if-fifo          |
+| 3.7    | book/04/id               | https://github.com/nananapo/bluecore/tree/book/04/id               |
+| 3.8    | book/04/reg              | https://github.com/nananapo/bluecore/tree/book/04/reg              |
+| 3.9    | book/04/alu              | https://github.com/nananapo/bluecore/tree/book/04/alu              |
+| 3.10   | book/04/wb               | https://github.com/nananapo/bluecore/tree/book/04/wb               |
+| 3.10.2 | book/04/wb-rm-reset      | https://github.com/nananapo/bluecore/tree/book/04/wb-rm-reset      |
+| 3.11.1 | book/04/lwsw             | https://github.com/nananapo/bluecore/tree/book/04/lwsw             |
+| 3.11.4 | book/04/lbhsbh           | https://github.com/nananapo/bluecore/tree/book/04/lbhsbh           |
+| 3.12.1 | book/04/jump             | https://github.com/nananapo/bluecore/tree/book/04/jump             |
+| 3.12.2 | book/04/br               | https://github.com/nananapo/bluecore/tree/book/04/br               |
+| 4.3.1  | book/04a/create-csrunit  | https://github.com/nananapo/bluecore/tree/book/04a/create-csrunit  |
+| 4.3.2  | book/04a/create-mtvec    | https://github.com/nananapo/bluecore/tree/book/04a/create-mtvec    |
+| 4.4    | book/04a/create-ecall    | https://github.com/nananapo/bluecore/tree/book/04a/create-ecall    |
+| 4.5    | book/04a/create-mret     | https://github.com/nananapo/bluecore/tree/book/04a/create-mret     |
+| 5.4    | book/04b/detect-finish   | https://github.com/nananapo/bluecore/tree/book/04b/detect-finish   |
+| 5.6    | book/04b/create-test-py  | https://github.com/nananapo/bluecore/tree/book/04b/create-test-py  |
+| 6.1.1  | book/05/xlen-shift       | https://github.com/nananapo/bluecore/tree/book/05/xlen-shift       |
+| 6.1.3  | book/05/xlen-csrunit     | https://github.com/nananapo/bluecore/tree/book/05/xlen-csrunit     |
+| 6.1.4  | book/05/xlen-memunit     | https://github.com/nananapo/bluecore/tree/book/05/xlen-memunit     |
+| 6.2    | book/05/addsubw          | https://github.com/nananapo/bluecore/tree/book/05/addsubw          |
+| 6.3    | book/05/sllsrlsraw       | https://github.com/nananapo/bluecore/tree/book/05/sllsrlsraw       |
+| 6.4    | book/05/lwu              | https://github.com/nananapo/bluecore/tree/book/05/lwu              |
+| 6.5    | book/05/ldsd             | https://github.com/nananapo/bluecore/tree/book/05/ldsd             |
+| 7.2.1  | book/05a/ifs             | https://github.com/nananapo/bluecore/tree/book/05a/ifs             |
+| 7.2.2  | book/05a/create-fifo     | https://github.com/nananapo/bluecore/tree/book/05a/create-fifo     |
+| 7.2.9  | book/05a/pipeline        | https://github.com/nananapo/bluecore/tree/book/05a/pipeline        |
+| 7.3    | book/05a/datahazard      | https://github.com/nananapo/bluecore/tree/book/05a/datahazard      |
 
 ## 第8章 CPUを合成する
 
