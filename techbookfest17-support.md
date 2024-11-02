@@ -78,3 +78,7 @@ inst membus  : membus_if::<eei::MEM_DATA_WIDTH, eei::MEM_ADDR_WIDTH>;
 ## 紙版の訂正情報
 
 今のところありません(2024/10/30)
+
+## 質問や問い合わせ
+
+このリポジトリにissueを立ててください。
