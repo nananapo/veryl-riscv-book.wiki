@@ -48,7 +48,7 @@
 
 ## 補足情報 / よくある質問
 
-#### verilatorでシミュレータをビルドできない場合
+#### verilatorでシミュレータをビルドできない
 
 以下のエラーに似たエラーが出る場合、Verilatorのバグでシミュレータをビルドすることができていません。
 ```
@@ -75,9 +75,46 @@ inst membus  : membus_if::<eei::MEM_DATA_WIDTH, eei::MEM_ADDR_WIDTH>;
 
 全てのmembus_ifのジェネリックパラメータの指定について、パッケージ名を指定するようにしてください。
 
+#### fifoのmemを初期化していないという警告が出る
+
+```veryl build```コマンドを実行すると、次のような警告が出ます。
+
+```
+Error:   × veryl check failed
+
+Warning: missing_reset_statement (link)
+
+  ⚠ mem is not reset in if_reset statement
+    ╭─[/home/kanataso/Documents/bluecore/core/src/fifo.veryl:17:9]
+ 16 │ 
+ 17 │     var mem : DATA_TYPE [2 ** WIDTH];
+    ·         ─┬─
+    ·          ╰── Error location
+ 18 │     var head: Ptr                   ;
+    ╰────
+    ╭─[/home/kanataso/Documents/bluecore/core/src/fifo.veryl:39:9]
+ 38 │     always_ff {
+ 39 │         if_reset {
+    ·         ────┬───
+    ·             ╰── Not reset
+ 40 │             head = 0;
+    ╰────
+  help: add reset statement
+```
+
+この警告を抑制するには、if_resetを含むalways_ffブロックにアトリビュートをつけます。
+```sv
+    #[allow(missing_reset_statement)]
+    always_ff {
+        if_reset {
+            head = 0;
+            tail = 0;
+        } else {
+```
+
 ## 紙版の訂正情報 (2024/11/14)
 
-### 列挙型のバリアントの使用方法
+#### 列挙型のバリアントの使用方法
 記載を忘れていました。バリアントの値を利用するには```列挙型名::バリアント名```と指定します。
 
 ## 質問や問い合わせ
