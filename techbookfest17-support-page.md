@@ -42,6 +42,10 @@
 | 7.2.9  | book/05a/pipeline        | https://github.com/nananapo/bluecore/tree/book/05a/pipeline        |
 | 7.3    | book/05a/datahazard      | https://github.com/nananapo/bluecore/tree/book/05a/datahazard      |
 
+### 書籍版との主な差分
+
+* FIFOがWIDTH=1の場合に別のロジックを生成するように変更
+
 ## 第8章 CPUを合成する
 
 執筆中...
