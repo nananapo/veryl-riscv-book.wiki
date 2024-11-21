@@ -48,7 +48,7 @@
 
 ## 補足情報 / よくある質問
 
-#### verilatorでシミュレータをビルドできない (2024/11/15 更新)
+#### verilatorでシミュレータをビルドできない
 
 以下のエラーに似たエラーが出る場合、Verilatorのバグでシミュレータをビルドすることができていません。
 ```
@@ -65,9 +65,6 @@ verilator --cc "" -f core.f --exe src/tb_verilator.cpp --top-module core_top --M
       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                         ... See the manual at https://verilator.org/verilator_doc.html for more assistance.
 ```
-
-> 追記 (2024/11/15)  
-> Verylの最新のmainブランチをビルドしたバージョンを使用することで、この問題を回避することができます
 
 この問題は、```membus_if```インターフェースのジェネリックパラメータに渡す値を、次のようにパッケージ名の省略無しで記述することで回避できます。
 
@@ -114,6 +111,10 @@ Warning: missing_reset_statement (link)
             tail = 0;
         } else {
 ```
+#### Tang Mega 138K Proについて
+
+まえがきに、TangMega138Kを使って実機で動作確認する、と書いてありますが、
+(EDAの不具合なのか)うまく合成できないので**非推奨**とします。
 
 ## 紙版の訂正情報
 
