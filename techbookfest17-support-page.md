@@ -133,7 +133,7 @@ Warning: missing_reset_statement (link)
 訂正後
 > どの拡張を実装しているかを示す文字列では、
 
-32. ISA Extension Naming Conventionsの文字列について述べていますが、正式な名称が分からないので訂正します。
+```32. ISA Extension Naming Conventions```の文字列について述べていますが、正式な名称が分からないので訂正します。
 ```ISA naming strings```と呼ばれることがあるようですが、```ISA String```としているコードが見受けられます(例:Rocket-chipとか)。
 
 ## 質問や問い合わせ
