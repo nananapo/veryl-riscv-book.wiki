@@ -51,6 +51,9 @@
 
 執筆中...
 
+執筆中のバージョン: 
+https://cpu.kanataso.net/nightly/05b-synth/05b-synth.html
+
 ## 補足情報 / よくある質問
 
 #### verilatorでシミュレータをビルドできない
