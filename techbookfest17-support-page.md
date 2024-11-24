@@ -47,12 +47,9 @@
 * FIFOがWIDTH=1の場合に別のロジックを生成するように変更
 * topモジュールにメモリのパラメータに渡す値を設定するためのパラメータを新しく定義
 
-## 第8章 CPUを合成する
+## 第8章 CPUを合成する (2024/11/24)
 
-執筆中...
-
-執筆中のバージョン: 
-https://cpu.kanataso.net/nightly/05b-synth/05b-synth.html
+https://cpu.kanataso.net/05b-synth.html
 
 ## 補足情報 / よくある質問
 
