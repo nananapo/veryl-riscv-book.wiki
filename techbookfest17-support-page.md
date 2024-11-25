@@ -55,7 +55,6 @@ https://cpu.kanataso.net/05b-synth.html
 
 #### verilatorでシミュレータをビルドできない
 
-以下のエラーに似たエラーが出る場合、Verilatorのバグでシミュレータをビルドすることができていません。
 ```
 verilator --cc "" -f core.f --exe src/tb_verilator.cpp --top-module core_top --Mdir obj_dir/
 %Error-UNSUPPORTED: /home/kanataso/Documents/bluecore/core/src/memory.sv:7:68: Unsupported: Interfaced port on top level module
@@ -71,14 +70,10 @@ verilator --cc "" -f core.f --exe src/tb_verilator.cpp --top-module core_top --M
                         ... See the manual at https://verilator.org/verilator_doc.html for more assistance.
 ```
 
-この問題は、```membus_if```インターフェースのジェネリックパラメータに渡す値を、次のようにパッケージ名の省略無しで記述することで回避できます。
-
-```sv
-// 例 : MEM_DATA_WIDTHをeei::MEM_DATA_WIDTHに置き換える
-inst membus  : membus_if::<eei::MEM_DATA_WIDTH, eei::MEM_ADDR_WIDTH>;
+上記のエラーが出る場合は、Verylのバージョンを0.11.3以降のバージョンに更新してください
 ```
-
-全てのmembus_ifのジェネリックパラメータの指定について、パッケージ名を指定するようにしてください。
+$ verylup update
+```
 
 #### fifoのmemを初期化していないという警告が出る
 
