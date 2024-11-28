@@ -4,8 +4,42 @@
 
 ## Verylのバージョンについて
 
-0.11.2以前のバージョンを利用すると、シミュレータをうまくビルドすることができない場合があります。
-0.11.3以降のバージョンを利用してください。
+0.13.2以前のバージョンを利用すると、シミュレータをうまくビルドすることができない場合があります。
+0.13.3以降のバージョンを利用してください。
+
+#### 2024/11/28 追記
+
+0.13.3では次のようなエラーが出ます。
+```
+verilator --cc "" -f core.f --exe src/tb_verilator.cpp --top-module core_top --Mdir obj_dir/
+%Error-PKGNODECL: /home/kanataso/Documents/bluecore/core/src/memory.sv:9:20: Package/class 'core_eei' not found, and needs to be predeclared (IEEE 1800-2023 26.3)
+    9 |     typedef logic [core_eei::MEM_DATA_WIDTH-1:0]     DataType;
+      |                    ^~~~~~~~
+                  ... For error description see https://verilator.org/warn/PKGNODECL?v=5.030
+%Error: Exiting due to 1 error(s)
+        ... See the manual at https://verilator.org/verilator_doc.html for more assistance.
+make: *** [Makefile:19: sim] Error 1
+```
+
+core.fのファイルの順番がおかしくなっているのが原因なので、
+```
+/home/kanataso/Documents/bluecore/core/src/memory.sv
+/home/kanataso/Documents/bluecore/core/src/membus_if.sv
+/home/kanataso/Documents/bluecore/core/src/util.sv
+/home/kanataso/Documents/bluecore/core/src/fifo.sv
+/home/kanataso/Documents/bluecore/core/src/eei.sv
+...
+```
+↑のようになっているcore.fを↓のように変更してください (eei.svとutil.svを上に移動してください)
+```
+/home/kanataso/Documents/bluecore/core/src/eei.sv
+/home/kanataso/Documents/bluecore/core/src/util.sv
+/home/kanataso/Documents/bluecore/core/src/memory.sv
+/home/kanataso/Documents/bluecore/core/src/membus_if.sv
+/home/kanataso/Documents/bluecore/core/src/fifo.sv
+...
+```
+
 
 ## 書籍のソースコード
 
@@ -74,7 +108,7 @@ verilator --cc "" -f core.f --exe src/tb_verilator.cpp --top-module core_top --M
                         ... See the manual at https://verilator.org/verilator_doc.html for more assistance.
 ```
 
-上記のエラーが出る場合は、Verylのバージョンを0.11.3以降のバージョンに更新してください
+上記のエラーが出る場合は、Verylのバージョンを0.13.3以降のバージョンに更新してください
 ```
 $ verylup update
 ```
