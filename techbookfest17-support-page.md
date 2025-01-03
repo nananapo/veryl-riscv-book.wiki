@@ -2,12 +2,7 @@
 
 目的の情報がここに載っておらず、最新の[Web版](https://nananapo.github.io/veryl-riscv-book)を確認しても分からない場合、このリポジトリに気軽にissueを立てて質問してください。
 
-## Verylのバージョンについて
-
-0.13.2以前のバージョンを利用すると、シミュレータをうまくビルドすることができない場合があります。
-0.13.3以降のバージョンを利用してください。
-
-#### 2024/11/28 追記
+## Verylのバージョンについて (2025/01/04更新)
 
 0.13.3では次のようなエラーが出ます。
 ```
@@ -21,25 +16,15 @@ verilator --cc "" -f core.f --exe src/tb_verilator.cpp --top-module core_top --M
 make: *** [Makefile:19: sim] Error 1
 ```
 
-core.fのファイルの順番がおかしくなっているのが原因なので、
-```
-/home/kanataso/Documents/bluecore/core/src/memory.sv
-/home/kanataso/Documents/bluecore/core/src/membus_if.sv
-/home/kanataso/Documents/bluecore/core/src/util.sv
-/home/kanataso/Documents/bluecore/core/src/fifo.sv
-/home/kanataso/Documents/bluecore/core/src/eei.sv
-...
-```
-↑のようになっているcore.fを↓のように変更してください (eei.svとutil.svを上に移動してください)
-```
-/home/kanataso/Documents/bluecore/core/src/eei.sv
-/home/kanataso/Documents/bluecore/core/src/util.sv
-/home/kanataso/Documents/bluecore/core/src/memory.sv
-/home/kanataso/Documents/bluecore/core/src/membus_if.sv
-/home/kanataso/Documents/bluecore/core/src/fifo.sv
-...
-```
+この問題は，Verylの https://github.com/veryl-lang/veryl/commit/22cb6d6d6e6c0959bf6bee5f0bb4ca981a35a9be 以降のバージョンを利用することによって回避することができます。
 
+Verylのバージョンを変える手順
+```sh
+git clone https://github.com/veryl-lang/veryl
+cd veryl
+git checkout 22cb6d
+verylup install local
+```
 
 ## 書籍のソースコード
 
