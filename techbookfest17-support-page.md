@@ -16,14 +16,11 @@ verilator --cc "" -f core.f --exe src/tb_verilator.cpp --top-module core_top --M
 make: *** [Makefile:19: sim] Error 1
 ```
 
-この問題は，Verylの https://github.com/veryl-lang/veryl/commit/22cb6d6d6e6c0959bf6bee5f0bb4ca981a35a9be 以降のバージョンを利用することによって回避することができます。
+この問題は，Verylの0.13.4以降のバージョンを利用することによって回避することができます。
 
 Verylのバージョンを変える手順
 ```sh
-git clone https://github.com/veryl-lang/veryl
-cd veryl
-git checkout 22cb6d
-verylup install local
+verylup install 0.13.4
 ```
 
 ## 書籍のソースコード
